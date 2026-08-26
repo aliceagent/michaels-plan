@@ -1,0 +1,1291 @@
+<title>Agent-Powered Research Fund</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+/* ============ TOKENS ============ */
+:root{
+  color-scheme: light;
+  --paper:#F5F7F5;
+  --surface:#FDFDFC;
+  --surface-2:#EEF1EE;
+  --ink:#141C18;
+  --ink-2:#4C5852;
+  --ink-3:#7E8A83;
+  --rule:#DFE4DF;
+  --rule-strong:#C6CEC8;
+  --accent:#17604B;
+  --accent-soft:#E3EEE9;
+  --accent-ink:#FDFDFC;
+  --term-bg:#10201A;
+  --term-ink:#CFE5DB;
+  --term-dim:#7FA396;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a;
+  --f1:#86b6ef; --f2:#5598e7; --f3:#2a78d6; --f4:#1c5cab; --f5:#104281;
+  --good:#0ca30c; --warning:#fab219; --serious:#ec835a; --critical:#d03b3b;
+  --good-text:#006300;
+  --grid:#e1e0d9;
+  --shadow:0 1px 2px rgba(11,20,16,.05),0 4px 16px rgba(11,20,16,.05);
+  --font-display:"Newsreader",Georgia,"Times New Roman",serif;
+  --font-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --paper:#0C1210;
+    --surface:#141B18;
+    --surface-2:#1A2320;
+    --ink:#EDF2EE;
+    --ink-2:#A9B6AE;
+    --ink-3:#75827A;
+    --rule:#243029;
+    --rule-strong:#33413A;
+    --accent:#4FB394;
+    --accent-soft:#1B2A25;
+    --accent-ink:#0C1210;
+    --term-bg:#0F1815;
+    --term-ink:#C4DCD2;
+    --term-dim:#6E897D;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+    --f1:#9ec5f4; --f2:#6da7ec; --f3:#3987e5; --f4:#256abf; --f5:#184f95;
+    --good-text:#0ca30c;
+    --grid:#2c2c2a;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --paper:#0C1210;
+  --surface:#141B18;
+  --surface-2:#1A2320;
+  --ink:#EDF2EE;
+  --ink-2:#A9B6AE;
+  --ink-3:#75827A;
+  --rule:#243029;
+  --rule-strong:#33413A;
+  --accent:#4FB394;
+  --accent-soft:#1B2A25;
+  --accent-ink:#0C1210;
+  --term-bg:#0F1815;
+  --term-ink:#C4DCD2;
+  --term-dim:#6E897D;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+  --f1:#9ec5f4; --f2:#6da7ec; --f3:#3987e5; --f4:#256abf; --f5:#184f95;
+  --good-text:#0ca30c;
+  --grid:#2c2c2a;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+}
+
+/* ============ BASE ============ */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:500;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--surface-2);padding:.1em .35em;border-radius:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+.eyebrow{
+  font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 10px;
+}
+.section-note{color:var(--ink-2);max-width:68ch}
+.small{font-size:13.5px;color:var(--ink-3)}
+.mono{font-family:var(--font-mono)}
+
+/* ============ MASTHEAD ============ */
+.masthead{border-bottom:1px solid var(--rule);padding:52px 0 0;background:var(--surface)}
+.mast-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.mast-kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.masthead h1{font-size:clamp(34px,5.4vw,58px);letter-spacing:-.01em;margin:14px 0 14px;max-width:20ch}
+.masthead h1 em{font-style:italic;color:var(--accent)}
+.mast-sub{font-size:18px;color:var(--ink-2);max-width:62ch;margin-bottom:30px}
+.mast-facts{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  border-top:1px solid var(--rule);
+}
+.fact{padding:16px 18px 20px;border-right:1px solid var(--rule)}
+.fact:last-child{border-right:none}
+.fact b{display:block;font-family:var(--font-display);font-size:27px;font-weight:500;color:var(--ink)}
+.fact span{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+
+/* ============ TABS ============ */
+.tabbar{
+  position:sticky;top:0;z-index:50;background:var(--paper);
+  border-bottom:1px solid var(--rule);
+}
+.tabbar .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabbar .wrap::-webkit-scrollbar{display:none}
+.tab-btn{
+  appearance:none;background:none;border:none;border-bottom:2px solid transparent;
+  font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.05em;
+  color:var(--ink-2);padding:14px 13px 12px;cursor:pointer;white-space:nowrap;
+}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tab-btn[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+.tab-btn .n{color:var(--ink-3);margin-right:6px}
+.tab-btn[aria-selected="true"] .n{color:var(--accent)}
+
+.panel{display:none;padding:52px 0 80px}
+.panel.active{display:block}
+@media (prefers-reduced-motion:no-preference){
+  .panel.active{animation:fadeup .35s ease both}
+  @keyframes fadeup{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+.panel h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:14px}
+.panel h3{font-size:22px;margin:0 0 10px}
+.lede{font-size:18px;color:var(--ink-2);max-width:66ch}
+
+/* ============ CARDS & GRIDS ============ */
+.grid{display:grid;gap:18px;margin:30px 0}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{
+  background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+  padding:22px 22px 18px;
+}
+.card h4{font-family:var(--font-body);font-weight:600;font-size:15.5px;margin:0 0 8px}
+.card p{font-size:14.5px;color:var(--ink-2);margin-bottom:0}
+.card .tag{
+  display:inline-block;font-family:var(--font-mono);font-size:10.5px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--accent);
+  background:var(--accent-soft);border-radius:3px;padding:2px 8px;margin-bottom:10px;
+}
+
+/* two-sided ledger */
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin:30px 0}
+.ledger>div{padding:24px;background:var(--surface)}
+.ledger>div:first-child{border-right:1px solid var(--rule)}
+.ledger h4{font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin:0 0 14px}
+.ledger ul{margin:0;padding:0;list-style:none}
+.ledger li{padding:8px 0;border-top:1px solid var(--rule);font-size:14.5px;color:var(--ink-2)}
+.ledger li b{color:var(--ink);font-weight:600}
+@media (max-width:720px){.ledger{grid-template-columns:1fr}.ledger>div:first-child{border-right:none;border-bottom:1px solid var(--rule)}}
+
+/* problem cards */
+.pcard{border-left:3px solid var(--accent)}
+.pcard .fix{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:13.5px}
+.pcard .fix b{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--good-text);display:block;margin-bottom:4px}
+
+/* severity */
+.sev{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.sev::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--sevc)}
+.sev.critical{--sevc:var(--critical);color:var(--critical)}
+.sev.serious{--sevc:var(--serious);color:var(--serious)}
+.sev.warning{--sevc:var(--warning);color:var(--ink-2)}
+
+/* quote */
+.mandate{
+  margin:34px 0;padding:30px 34px;background:var(--surface);
+  border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:4px;
+}
+.mandate p{font-family:var(--font-display);font-size:clamp(19px,2.6vw,24px);line-height:1.45;color:var(--ink);margin:0}
+.mandate cite{display:block;margin-top:14px;font-style:normal;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+
+/* terminal */
+.term{
+  background:var(--term-bg);border-radius:6px;margin:30px 0;overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.term-bar{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:var(--term-dim);opacity:.5}
+.term-bar span{font-family:var(--font-mono);font-size:11px;color:var(--term-dim);margin-left:8px;letter-spacing:.06em}
+.term pre{
+  margin:0;padding:20px 22px;overflow-x:auto;
+  font-family:var(--font-mono);font-size:12.5px;line-height:1.7;color:var(--term-ink);
+}
+.term .dim{color:var(--term-dim)}
+.term .hi{color:#8FD4BC;font-weight:600}
+.term .warn{color:#E8C468}
+
+/* ============ FIGURES / CHARTS ============ */
+figure.viz{
+  margin:30px 0;background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+  padding:22px 24px 18px;
+}
+figure.viz figcaption{margin-bottom:18px}
+figure.viz figcaption b{display:block;font-family:var(--font-body);font-weight:600;font-size:15.5px;color:var(--ink)}
+figure.viz figcaption span{font-size:13px;color:var(--ink-3)}
+.viz-note{font-size:12px;color:var(--ink-3);margin-top:12px;border-top:1px solid var(--rule);padding-top:10px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 14px;font-size:12.5px;color:var(--ink-2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* funnel */
+.funnel{display:grid;gap:8px}
+.frow{display:grid;grid-template-columns:150px 1fr 90px;align-items:center;gap:12px}
+.frow .flab{font-family:var(--font-mono);font-size:12px;color:var(--ink-2)}
+.frow .fbar-track{position:relative;height:26px}
+.frow .fbar{height:100%;border-radius:0 4px 4px 0;min-width:8px;transition:opacity .15s}
+.frow:hover .fbar{opacity:.82}
+.frow .fval{font-family:var(--font-mono);font-size:12.5px;font-weight:600;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.frow{grid-template-columns:110px 1fr 70px}}
+
+/* generic hbar chart */
+.hchart{display:grid;gap:9px}
+.hrow{display:grid;grid-template-columns:190px 1fr 46px;align-items:center;gap:12px}
+.hrow .hlab{font-size:13px;color:var(--ink-2)}
+.hrow .htrack{position:relative;height:18px;background:var(--surface-2);border-radius:3px}
+.hrow .hbar{position:absolute;inset:0 auto 0 0;border-radius:3px;min-width:4px;transition:opacity .15s}
+.hrow:hover .hbar{opacity:.82}
+.hrow .hval{font-family:var(--font-mono);font-size:12px;font-weight:600;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:640px){.hrow{grid-template-columns:130px 1fr 40px}.hrow .hlab{font-size:12px}}
+
+/* svg charts */
+.svgwrap{overflow-x:auto}
+svg.chart{display:block;width:100%;height:auto}
+svg.chart text{font-family:var(--font-mono);font-size:11px;fill:var(--ink-3)}
+svg.chart .axis{stroke:var(--rule-strong)}
+svg.chart .gridline{stroke:var(--rule);stroke-dasharray:none}
+svg.chart .lab{fill:var(--ink-2)}
+svg.chart .lab-strong{fill:var(--ink);font-weight:600}
+
+/* stepper */
+.stepper{counter-reset:step;margin:30px 0;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.step{
+  display:grid;grid-template-columns:64px 220px 1fr;gap:14px;align-items:baseline;
+  padding:13px 18px;background:var(--surface);border-top:1px solid var(--rule);
+}
+.step:first-child{border-top:none}
+.step .sn{font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--accent)}
+.step .st{font-weight:600;font-size:14.5px}
+.step .sd{font-size:13.5px;color:var(--ink-2)}
+.step.milestone-hot{background:var(--accent-soft)}
+@media (max-width:720px){.step{grid-template-columns:52px 1fr}.step .sd{grid-column:2}}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;margin:30px 0;border:1px solid var(--rule);border-radius:4px}
+table.tbl{width:100%;border-collapse:collapse;background:var(--surface);font-size:14px}
+.tbl th{
+  font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--ink-3);text-align:left;
+  padding:12px 16px;border-bottom:1px solid var(--rule-strong);white-space:nowrap;
+}
+.tbl td{padding:11px 16px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td b{color:var(--ink);font-weight:600}
+.tbl td.mono{font-family:var(--font-mono);font-size:12.5px}
+
+/* checklist */
+.checks{margin:30px 0;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.check{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:12px 18px;background:var(--surface);border-top:1px solid var(--rule);font-size:14.5px;color:var(--ink-2)}
+.check:first-child{border-top:none}
+.check i{
+  font-family:var(--font-mono);font-style:normal;font-weight:600;font-size:12px;color:var(--accent);
+  border:1.5px solid var(--accent);border-radius:3px;width:22px;height:22px;
+  display:inline-flex;align-items:center;justify-content:center;margin-top:2px;
+}
+.check b{color:var(--ink)}
+
+/* flow */
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:26px 0;font-family:var(--font-mono);font-size:12.5px}
+.flow .fnode{background:var(--surface);border:1px solid var(--rule-strong);border-radius:4px;padding:7px 12px;color:var(--ink)}
+.flow .fnode.hot{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.flow .farrow{color:var(--ink-3)}
+
+/* tooltip */
+#tip{
+  position:fixed;z-index:100;pointer-events:none;display:none;max-width:260px;
+  background:var(--ink);color:var(--paper);border-radius:4px;padding:8px 11px;
+  font-family:var(--font-mono);font-size:11.5px;line-height:1.5;box-shadow:var(--shadow);
+}
+
+/* footer */
+footer{border-top:1px solid var(--rule);padding:34px 0 60px;color:var(--ink-3);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.divider{border:none;border-top:1px solid var(--rule);margin:44px 0}
+.subhead{margin-top:44px}
+</style>
+
+<div id="tip" role="tooltip"></div>
+
+<!-- ================= MASTHEAD ================= -->
+<header class="masthead">
+  <div class="wrap">
+    <div class="mast-top">
+      <span class="mast-kicker">Product &amp; Build Report · 2026</span>
+      <span class="mast-kicker">Crypto-first · Equity-portable</span>
+    </div>
+    <h1>An investment research system that <em>shows its work</em> — and how to build it with AI</h1>
+    <p class="mast-sub">
+      The Agent-Powered Research Fund is a research and decision-support platform: deterministic
+      engines do the math, LLM agents do the interpretation, and a human PM makes every decision.
+      This report walks through the product, the vision, the problems it solves — and a candid,
+      chart-by-chart look at how to build it iteratively with AI coding agents, including where
+      that approach shines and where it will quietly betray you.
+    </p>
+    <div class="mast-facts">
+      <div class="fact"><b>15</b><span>Modules, one contract</span></div>
+      <div class="fact"><b>~44</b><span>Agent prompts</span></div>
+      <div class="fact"><b>8</b><span>Constitutional invariants</span></div>
+      <div class="fact"><b>6 wks</b><span>To first decision packet</span></div>
+      <div class="fact"><b>0</b><span>Trades executed by machine</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= TABS ================= -->
+<nav class="tabbar" role="tablist" aria-label="Report sections">
+  <div class="wrap">
+    <button class="tab-btn" role="tab" id="tabbtn-product" aria-controls="tab-product" aria-selected="true"><span class="n">01</span>The Product</button>
+    <button class="tab-btn" role="tab" id="tabbtn-vision" aria-controls="tab-vision" aria-selected="false"><span class="n">02</span>Vision</button>
+    <button class="tab-btn" role="tab" id="tabbtn-problems" aria-controls="tab-problems" aria-selected="false"><span class="n">03</span>Problems Solved</button>
+    <button class="tab-btn" role="tab" id="tabbtn-architecture" aria-controls="tab-architecture" aria-selected="false"><span class="n">04</span>Architecture</button>
+    <button class="tab-btn" role="tab" id="tabbtn-buildplan" aria-controls="tab-buildplan" aria-selected="false"><span class="n">05</span>Build Plan</button>
+    <button class="tab-btn" role="tab" id="tabbtn-challenges" aria-controls="tab-challenges" aria-selected="false"><span class="n">06</span>Vibe-Coding Risks</button>
+    <button class="tab-btn" role="tab" id="tabbtn-ai" aria-controls="tab-ai" aria-selected="false"><span class="n">07</span>AI: Good &amp; Bad At</button>
+    <button class="tab-btn" role="tab" id="tabbtn-playbook" aria-controls="tab-playbook" aria-selected="false"><span class="n">08</span>The Playbook</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ================= TAB 1 · PRODUCT ================= -->
+<section class="panel active" id="tab-product" role="tabpanel" aria-labelledby="tabbtn-product">
+  <div class="wrap">
+    <p class="eyebrow">01 · What this is</p>
+    <h2>A research desk in software — not a trading bot</h2>
+    <p class="lede">
+      The system ingests market data, generates and stress-tests investment theses, ranks assets on
+      fundamentals, reconstructs what the market already believes, monitors macro regime, allocates
+      capital deterministically, and delivers one artifact: a weekly <b>decision packet</b> for a
+      human portfolio manager. The PM decides. The PM executes. Always.
+    </p>
+
+    <div class="ledger">
+      <div>
+        <h4 style="color:var(--good-text)">What it is</h4>
+        <ul>
+          <li><b>Decision support.</b> Every output ends at a human decision, never at an order.</li>
+          <li><b>A funnel.</b> Thousands of assets screened cheaply; a handful researched expensively.</li>
+          <li><b>An accountability machine.</b> Every module emits falsifiable predictions that get scored.</li>
+          <li><b>Auditable.</b> Every claim traces to a snapshot, a prompt hash, a model ID, and a git commit.</li>
+          <li><b>Portable.</b> Crypto-first, but claim-structure-aware so equities are a config change, not a rewrite.</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:var(--critical)">What it is not</h4>
+        <ul>
+          <li><b>Not autonomous trading.</b> No exchange, custody, or wallet credentials with trading permissions — ever.</li>
+          <li><b>Not an oracle.</b> Pre-calibration, it refuses to state expected returns it cannot know.</li>
+          <li><b>Not a hype amplifier.</b> Conviction (slow, quality) and urgency (fast, entry) are separate axes.</li>
+          <li><b>Not a black box.</b> LLMs annotate and interpret; they never produce the numbers.</li>
+          <li><b>Not self-modifying.</b> Agents propose changes as pull requests; humans merge and deploy.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="subhead">The universe is an output, not an input</h3>
+    <p class="section-note">
+      The PM never supplies an asset list. A discovery module owns coverage end to end: mechanical
+      thresholds admit thousands of names, ten deterministic signal families promote hundreds into a
+      watch pool, and expensive agent reasoning only ever touches the narrow end. Cost discipline is
+      what makes width affordable — deterministic screening across 2,000 assets costs storage and
+      compute; agent reasoning across 2,000 would cost thousands of dollars a week.
+    </p>
+
+    <figure class="viz">
+      <figcaption><b>The research funnel</b><span> · illustrative crypto shape; counts are configuration, not architecture. Bar length is log-scaled.</span></figcaption>
+      <div class="funnel">
+        <div class="frow" data-tip="Mechanical inclusion: liquidity ≥ floor, cap ≥ floor, 90d listed, 80% metric coverage, claim type classified. Cost: storage only.">
+          <span class="flab">market_universe</span>
+          <div class="fbar-track"><div class="fbar" style="width:100%;background:var(--f1)"></div></div>
+          <span class="fval">~2,000</span>
+        </div>
+        <div class="frow" data-tip="At least one of ten deterministic discovery signals is firing. Cost: near zero per name.">
+          <span class="flab">discovery_pool</span>
+          <div class="fbar-track"><div class="fbar" style="width:70%;background:var(--f2)"></div></div>
+          <span class="fval">~200</span>
+        </div>
+        <div class="frow" data-tip="Recurring agent coverage: analyst ranking, evidence rubric, expectations. Real per-cycle cost. Held positions are forced in unconditionally.">
+          <span class="flab">research_universe</span>
+          <div class="fbar-track"><div class="fbar" style="width:57%;background:var(--f3)"></div></div>
+          <span class="fval">~75</span>
+        </div>
+        <div class="frow" data-tip="High conviction + material expectation gap. Expensive first-principles deep dives, 2–5 per month.">
+          <span class="flab">deep_research</span>
+          <div class="fbar-track"><div class="fbar" style="width:39%;background:var(--f4)"></div></div>
+          <span class="fval">~20</span>
+        </div>
+        <div class="frow" data-tip="What actually clears the evidence gate, the edge-or-role requirement, and the cash hurdle in a given cycle.">
+          <span class="flab">actionable</span>
+          <div class="fbar-track"><div class="fbar" style="width:27%;background:var(--f5)"></div></div>
+          <span class="fval">5–10</span>
+        </div>
+      </div>
+      <div class="viz-note">Each stage exists so that expensive reasoning only ever meets a population that cheap reasoning has already narrowed. Recall is scored before precision: if the year's best performer never entered the pool, no precision metric will reveal it — so the system measures its own misses.</div>
+    </figure>
+
+    <h3 class="subhead">Five questions every recommendation must answer</h3>
+    <p class="section-note">Most investment research answers question one well and never touches the rest. Here, a recommendation missing any of the five fails schema validation and never reaches the packet.</p>
+    <div class="grid g3">
+      <div class="card"><span class="tag">Q1</span><h4>What do we believe?</h4><p>Conviction, fundamentals, and thesis — with evidence quality scored against a claim-aware rubric.</p></div>
+      <div class="card"><span class="tag">Q2</span><h4>What does the market believe?</h4><p>Expectations reconstructed from price: implied growth, positioning, multiples versus claim-type peers.</p></div>
+      <div class="card"><span class="tag">Q3</span><h4>Why are we different?</h4><p>A named edge — informational, analytical, temporal, structural — or an honest portfolio role that needs none.</p></div>
+      <div class="card"><span class="tag">Q4</span><h4>What proves us wrong?</h4><p>Falsifiers with metrics, thresholds, and horizons, logged at entry and checked price-blind every week.</p></div>
+      <div class="card"><span class="tag">Q5</span><h4>Why now?</h4><p>Urgency, catalyst, and a formal cost-of-waiting model — because a great asset at a bad entry is a watchlist item.</p></div>
+    </div>
+
+    <h3 class="subhead">The deliverable: one packet, sixteen sections</h3>
+    <p class="section-note">Success for the MVP is typing “run the fund” and getting something like this — no expected-return percentage anywhere, and no asset list you had to supply:</p>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><span>decision-packet · week 38 · abridged</span></div>
+      <pre>
+<span class="hi">REGIME:</span> NEUTRAL (confidence 0.62 — bands widened)
+<span class="hi">CASH:</span>   USDC lend 6.1% nominal → 5.4% effective · rank cutoff: 70th pct
+
+<span class="dim">UNIVERSE</span>   market 1,840 · pool 173 · research 41 · deep-queue 6
+
+<span class="dim">PORTFOLIO</span>                                <span class="dim">by role</span>
+  ETH    31% → 34%   strategic_core       core      49%
+  HYPE   18% → 15%   core_alpha           tactical  25%
+  UNI     8% → 10%   core_alpha           thematic   6%
+  Cash   17% → 15%   cash_equivalent      cash      15%
+
+<span class="warn">REQUIRES ATTENTION</span>
+  UNI  — thesis improving ↑  driver: fee switch → deployed revenue capture
+  HYPE — falsifier approaching: dex_volume_share 9.1% vs threshold 8%
+
+<span class="dim">FAILED EDGE REQUIREMENT</span>
+  ABC  evidence 71 · rank 62nd (below 70th cutoff at 5.4% cash)
+       edge: none · role: none → declined, cash retained
+
+<span class="dim">DO NOT CHASE</span>
+  DEF  rank 98th · evidence 84 · 22% above entry zone
+       P(pullback to zone, 90d) = 0.58</pre>
+    </div>
+    <p class="section-note">
+      Note the last two sections. <b>“Failed edge requirement”</b> means capital stayed in cash because
+      nothing beat the hurdle of doing nothing — a real investment decision, not a leftover.
+      <b>“Do not chase”</b> is high conviction with low urgency: the difference between a research
+      system and a hype amplifier.
+    </p>
+  </div>
+</section>
+
+<!-- ================= TAB 2 · VISION ================= -->
+<section class="panel" id="tab-vision" role="tabpanel" aria-labelledby="tabbtn-vision">
+  <div class="wrap">
+    <p class="eyebrow">02 · Product vision</p>
+    <h2>One sentence, made executable</h2>
+    <p class="lede">The entire architecture exists to make a single investment philosophy executable, auditable, and improvable one module at a time.</p>
+
+    <div class="mandate">
+      <p>“Be concentrated in the highest-quality assets during expansionary regimes, at prices where the
+      market does not already reflect that quality, with entries optimized rather than chased. Reduce
+      gross exposure and add strategic shorts as regime deteriorates. Carry a small, hard-capped sleeve
+      of differentiated emergent names with asymmetric upside. Deploy capital only where it beats the
+      hurdle of doing nothing.”</p>
+      <cite>The control objective — Architecture §0</cite>
+    </div>
+
+    <div class="grid g2">
+      <div class="card"><span class="tag">Pillar</span><h4>Quality is not enough — the gap is the trade</h4>
+        <p>An asset with spectacular fundamentals can be a poor investment because everyone knows. The system trades the difference between what it believes and what price already implies, never quality alone.</p></div>
+      <div class="card"><span class="tag">Pillar</span><h4>Cash competes for every allocation</h4>
+        <p>Cash is not a residual. It has yield, risk, and composition. When cash pays 5% and nothing defensibly clears that hurdle plus a volatility charge, the correct portfolio holds cash — and the system says so.</p></div>
+      <div class="card"><span class="tag">Pillar</span><h4>Predictions are the unit of accountability</h4>
+        <p>Every module emits falsifiable predictions with metrics, horizons, and confidence. A deterministic resolver scores them when they mature. Without this, “self-improvement” is one LLM writing plausible criticism of another forever, at cost, with no signal.</p></div>
+      <div class="card"><span class="tag">Pillar</span><h4>The regime scales authority, never owns it</h4>
+        <p>A deterministic macro classifier sets hard outer exposure limits and soft preferred bands — and its authority over the book scales with how confident its own indicators are. One classifier must never become the fund’s hidden PM.</p></div>
+    </div>
+
+    <h3 class="subhead">The line the system may never cross</h3>
+    <p class="section-note">
+      The evaluation layer changes weights, credibility, and thresholds — that is the point of it. But a
+      system that can adjust everything can adjust its way into being a different fund. Suppose three
+      years of data says momentum beats fundamental expectation gaps: every mechanism behaves
+      “correctly,” and the result is an excellent momentum fund operating under a mandate that reads
+      <i>concentrated ownership of high-quality underappreciated assets</i>. That is not
+      self-improvement — it is <b>strategy mutation</b>, and from inside the metrics the two look
+      identical. Eight constitutional invariants draw the line, enforced as code assertions checked at
+      every optimizer run:
+    </p>
+
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>ID</th><th>Invariant</th><th>What it prevents</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">INV-1</td><td><b>Fundamental evidence required for core positions</b></td><td>Core sizing on price behavior alone</td></tr>
+          <tr><td class="mono">INV-2</td><td><b>Market expectations remain a mandatory gate</b></td><td>Buying consensus quality at consensus prices</td></tr>
+          <tr><td class="mono">INV-3</td><td><b>Emergent sleeve stays hard-capped, shrinks with regime</b></td><td>A hot streak raising the lottery-ticket budget</td></tr>
+          <tr><td class="mono">INV-4</td><td><b>Risk constraints outrank alpha opinions</b></td><td>A credible module talking its way past a veto</td></tr>
+          <tr><td class="mono">INV-5</td><td><b>Strategic core keeps its designated evidence bar</b></td><td>Past performance lowering the bar for “safe” holdings</td></tr>
+          <tr><td class="mono">INV-6</td><td><b>Conviction requires evidence quality, not rank alone</b></td><td>“Our best bad idea, therefore conviction 94”</td></tr>
+          <tr><td class="mono">INV-7</td><td><b>Cash competes; no forced deployment</b></td><td>Capital deployed because the opportunity set is poor</td></tr>
+          <tr><td class="mono">INV-8</td><td><b>Falsifiers required at entry, checked price-blind</b></td><td>Positions held without stated disconfirming evidence</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="section-note">
+      Changing an invariant is a mandate change requiring a conscious PM decision recorded as an
+      Architecture Decision Record — never a consequence of a scorecard. Drift is monitored quarterly
+      against the mandate, and material drift is <b>surfaced, never auto-corrected</b>.
+    </p>
+
+    <h3 class="subhead">What success looks like at twelve months</h3>
+    <p class="section-note">Not “the system picks good assets” — that is unfalsifiable at this sample size. Success is the system answering questions about your own process that you could not previously answer:</p>
+    <div class="checks">
+      <div class="check"><i>?</i><span><b>Which modules’ signals have positive decision value</b> — and which are decorative and should stop being paid for.</span></div>
+      <div class="check"><i>?</i><span><b>Whether your overrides add or destroy value</b>, sliced by reason category, regime, and portfolio role.</span></div>
+      <div class="check"><i>?</i><span><b>Whether claimed edge produces returns</b> — or whether strategic core holdings at reasonable prices quietly match it.</span></div>
+      <div class="check"><i>?</i><span><b>Whether waiting for pullbacks helps or hurts</b>, by regime and asset class — the entry module’s clean counterfactual.</span></div>
+      <div class="check"><i>?</i><span><b>Where the expectation model works</b> and where it measures the wrong thing (monetary-premium assets are the expected casualty).</span></div>
+      <div class="check"><i>?</i><span><b>Whether the fund still pursues the strategy it was built to pursue</b> — or was optimized into a different one while every step looked like an improvement.</span></div>
+    </div>
+    <p class="section-note">
+      That accumulated, scored feedback history is the actual asset. Research quality is table stakes —
+      anyone can point a model at a token. Knowing, with evidence, where your own process is reliable
+      and where it is not is the thing that compounds.
+    </p>
+  </div>
+</section>
+
+<!-- ================= TAB 3 · PROBLEMS ================= -->
+<section class="panel" id="tab-problems" role="tabpanel" aria-labelledby="tabbtn-problems">
+  <div class="wrap">
+    <p class="eyebrow">03 · Problems it solves</p>
+    <h2>Engineering answers to human failure modes</h2>
+    <p class="lede">
+      Every mechanism in the architecture maps to a specific, named failure mode of discretionary
+      investing — or of naive AI systems. The design principle: never instruct an agent (or a human)
+      not to fail; remove the incentive or the information that makes the failure possible.
+    </p>
+
+    <div class="grid g2">
+      <div class="card pcard">
+        <h4>Price action contaminates judgment</h4>
+        <p>A position down 35% “must” have a broken thesis; one up 100% “must” be validated. Humans and LLMs both rationalize the chart.</p>
+        <div class="fix"><b>Structural fix</b>Price data is <i>withheld</i> from the thesis checker’s context entirely. Thesis state and price state are computed by different modules with different inputs and joined in code. Architectural separation beats prompt instruction.</div>
+      </div>
+      <div class="card pcard">
+        <h4>Conviction inflation</h4>
+        <p>Free-form 0–100 scores cluster at 70–85 and mean nothing. Forcing a distribution is worse: something must always score 94, even in a universe of forty overpriced assets.</p>
+        <div class="fix"><b>Structural fix</b>Relative rank (ordinal, honest about being universe-dependent) is separated from absolute evidence quality (a fixed rubric, claim-aware). Rank sets tilt; evidence gates eligibility. When nothing clears the gate, capital flows to cash.</div>
+      </div>
+      <div class="card pcard">
+        <h4>Agents game whatever gates sizing</h4>
+        <p>Whenever a self-reported field affects position size, agents learn to satisfy that field. Declaring “no edge” restricts size → the agent manufactures a flimsy edge for ETH.</p>
+        <div class="fix"><b>Structural fix</b>An honest alternative path: <code>strategic_core</code> may declare <code>edge_type: none</code> — at a <i>higher</i> evidence bar (80 vs 75), top-quartile claim-peer rank, and a 60% book cap, so honesty is available but never the easy way out.</div>
+      </div>
+      <div class="card pcard">
+        <h4>False precision compounds into sizing</h4>
+        <p>Before calibration exists, the system does not know expected returns. A field called <code>expected_return: 0.092</code> will eventually be plotted, compounded, and shown to an investor.</p>
+        <div class="fix"><b>Structural fix</b>A banded <code>return_proxy</code> (weak / moderate / strong / exceptional) with bounded components. Only the band enters risk budgeting; the scalar is discarded. Sensitivity ranges mechanically shrink signal confidence — a caveat that reduces position size cannot be ignored.</div>
+      </div>
+      <div class="card pcard">
+        <h4>The PM is the universe bottleneck</h4>
+        <p>Coverage limited to what one person thinks to look at means discovery failure is invisible — nobody notices the absence of a name never surfaced.</p>
+        <div class="fix"><b>Structural fix</b>Discovery owns the universe end to end and is scored on <i>recall</i> first: what fraction of the market’s top-decile performers did it ever surface? PM injections still work — as logged, scored overrides.</div>
+      </div>
+      <div class="card pcard">
+        <h4>Consensus mistaken for confidence</h4>
+        <p>Four modules running the same model on the same sources agree — and the system reads agreement as conviction. One opinion, reported four times.</p>
+        <div class="fix"><b>Structural fix</b>Every signal stamps <code>model_family</code> and <code>evidence_lineage</code>. Synthesis discounts same-family consensus and groups signals by root evidence, so a single fee-switch event never counts as four independent confirmations.</div>
+      </div>
+      <div class="card pcard">
+        <h4>Attention exhausted before capital is</h4>
+        <p>A research engine can work perfectly and still fail the fund by producing more alerts than one person can read. Re-reading fifteen unchanged theses weekly is how a good process stops being read.</p>
+        <div class="fix"><b>Structural fix</b>An explicit attention budget: a hard cap of decision items ranked by the cost of <i>not</i> looking; unchanged positions collapse to one line; and modules are scored on wasted attention, not just accuracy.</div>
+      </div>
+      <div class="card pcard">
+        <h4>Nobody knows if any of it works</h4>
+        <p>Systems optimize their own components for years, generate genuine internal improvement, and never beat equal-weight — with internal metrics never revealing it.</p>
+        <div class="fix"><b>Structural fix</b>Permanent, non-disableable external baselines: buy-and-hold BTC/ETH, equal-weight universe, naive momentum, a simple quality screen. Reported beside every performance figure. Plus three ledgers — recommended, approved, executed — so system quality and PM decisions are attributed separately.</div>
+      </div>
+    </div>
+
+    <h3 class="subhead">Case study: constraining the macro classifier</h3>
+    <p class="section-note">
+      A pure hard-limit regime system gives one classifier enormous authority — an incorrect flip from
+      NEUTRAL to DETERIORATING would force gross exposure down 15 points before any asset thesis
+      changed. The solution is two nested ranges: hard outer limits the optimizer can never exit, and
+      soft preferred bands it may leave — paying a penalty — when conviction justifies it. Band width
+      itself scales with regime confidence: the classifier’s authority grows with how sure it is.
+    </p>
+
+    <figure class="viz">
+      <figcaption><b>Gross exposure by regime</b><span> · hard outer limits vs preferred operating bands</span></figcaption>
+      <div class="legend">
+        <span><i style="background:var(--surface-2);border:1px solid var(--rule-strong)"></i>Hard outer limit</span>
+        <span><i style="background:var(--s1)"></i>Preferred band</span>
+      </div>
+      <div class="svgwrap">
+      <svg class="chart" viewBox="0 0 720 240" role="img" aria-label="Range chart of gross exposure limits by regime. RISK_ON hard 65 to 100, preferred 85 to 100. NEUTRAL hard 50 to 95, preferred 70 to 85. DETERIORATING hard 30 to 80, preferred 45 to 65. RISK_OFF hard 10 to 55, preferred 20 to 35.">
+        <g>
+          <line class="gridline" x1="160" y1="16" x2="160" y2="196"/><text x="160" y="212" text-anchor="middle">0%</text>
+          <line class="gridline" x1="295" y1="16" x2="295" y2="196"/><text x="295" y="212" text-anchor="middle">25%</text>
+          <line class="gridline" x1="430" y1="16" x2="430" y2="196"/><text x="430" y="212" text-anchor="middle">50%</text>
+          <line class="gridline" x1="565" y1="16" x2="565" y2="196"/><text x="565" y="212" text-anchor="middle">75%</text>
+          <line class="gridline" x1="700" y1="16" x2="700" y2="196"/><text x="700" y="212" text-anchor="middle">100%</text>
+        </g>
+        <!-- rows: x = 160 + pct*5.4 -->
+        <g class="hoverable" data-tip="RISK_ON — hard 65–100% · preferred 85–100% · shorts 0–5% · emergent 8–12% · max single 25%">
+          <text class="lab-strong" x="148" y="42" text-anchor="end">RISK_ON</text>
+          <rect x="511" y="28" width="189" height="20" rx="3" fill="var(--surface-2)" stroke="var(--rule-strong)"/>
+          <rect x="619" y="31" width="81" height="14" rx="2" fill="var(--s1)"/>
+        </g>
+        <g class="hoverable" data-tip="NEUTRAL — hard 50–95% · preferred 70–85% · shorts 5–10% · emergent 5–8% · max single 20%">
+          <text class="lab-strong" x="148" y="88" text-anchor="end">NEUTRAL</text>
+          <rect x="430" y="74" width="243" height="20" rx="3" fill="var(--surface-2)" stroke="var(--rule-strong)"/>
+          <rect x="538" y="77" width="81" height="14" rx="2" fill="var(--s1)"/>
+        </g>
+        <g class="hoverable" data-tip="DETERIORATING — hard 30–80% · preferred 45–65% · shorts 10–20% · emergent 2–4% · max single 15%">
+          <text class="lab-strong" x="148" y="134" text-anchor="end">DETERIORATING</text>
+          <rect x="322" y="120" width="270" height="20" rx="3" fill="var(--surface-2)" stroke="var(--rule-strong)"/>
+          <rect x="403" y="123" width="108" height="14" rx="2" fill="var(--s1)"/>
+        </g>
+        <g class="hoverable" data-tip="RISK_OFF — hard 10–55% · preferred 20–35% · shorts 10–25% · emergent 0–2% · max single 10%">
+          <text class="lab-strong" x="148" y="180" text-anchor="end">RISK_OFF</text>
+          <rect x="214" y="166" width="243" height="20" rx="3" fill="var(--surface-2)" stroke="var(--rule-strong)"/>
+          <rect x="268" y="169" width="81" height="14" rx="2" fill="var(--s1)"/>
+        </g>
+        <line class="axis" x1="160" y1="196" x2="700" y2="196"/>
+      </svg>
+      </div>
+      <div class="viz-note">At regime confidence 0.9 the preferred band binds hard; at 0.5 it widens toward the outer limit and asset-level conviction carries more of the decision. Shorts may size beyond token levels only in DETERIORATING or RISK_OFF.</div>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= TAB 4 · ARCHITECTURE ================= -->
+<section class="panel" id="tab-architecture" role="tabpanel" aria-labelledby="tabbtn-architecture">
+  <div class="wrap">
+    <p class="eyebrow">04 · How it works</p>
+    <h2>Deterministic where possible, agentic where necessary</h2>
+    <p class="lede">
+      The constitutional rule of the whole design: if an output can be computed from a formula, compute
+      it. LLMs are unreliable at arithmetic, ranking, and consistency — and excellent at
+      interpretation, argument evaluation, and synthesis across unstructured sources. So agents
+      annotate and interpret deterministic output; they never produce the numbers.
+    </p>
+
+    <div class="ledger">
+      <div>
+        <h4 style="color:var(--s1)">Deterministic Python computes</h4>
+        <ul>
+          <li>Screening, ranking, factor scores, percentile normalization</li>
+          <li>Regime classification (a state machine with published thresholds)</li>
+          <li>Portfolio weights, sizing, risk limits, stress tests</li>
+          <li>Implied-expectation math and sensitivity ranges</li>
+          <li>Entry zones and the cost-of-waiting model</li>
+          <li>Signal aggregation, conflict resolution, prediction scoring</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:var(--s2)">LLM agents interpret</h4>
+        <ul>
+          <li>Narrative generation, steelman/falsifier debate</li>
+          <li>Why a metric moved; what changed and why it matters</li>
+          <li>Differentiation and novelty assessment</li>
+          <li>Reflexivity analysis, bear cases, pre-mortems</li>
+          <li>Catalyst and timing judgment</li>
+          <li>Explaining the aggregate picture; critiquing past reasoning</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="subhead">Fifteen modules, one contract</h3>
+    <p class="section-note">
+      Every capability is a self-contained module implementing one four-method protocol
+      (<code>run</code>, <code>health</code>, <code>apply_feedback</code>, <code>dry_run</code>).
+      Modules never call each other — they publish typed signals to a shared bus, an orchestrator
+      resolves dependencies as a DAG, and a synthesis module combines everything. “Upgrade a module”
+      becomes a real operation: rewrite it, re-prompt it, swap its model, or delete its directory
+      without touching anything else.
+    </p>
+
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>Module</th><th>Job</th><th>Determinism / agents</th><th>Cadence</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">discovery</td><td><b>Owns the universe.</b> Ten signal families promote and demote coverage</td><td>Engine + 2 prompts</td><td class="mono">nightly / weekly</td></tr>
+          <tr><td class="mono">fundamental_scan</td><td>Factor scores, percentile anomalies across the full market universe</td><td>Engine + 2 prompts</td><td class="mono">nightly</td></tr>
+          <tr><td class="mono">thesis</td><td>Ranked narratives with lifecycle staging and expression baskets</td><td>6 prompts</td><td class="mono">monthly</td></tr>
+          <tr><td class="mono">emergent</td><td>Asymmetric small-cap sleeve; hard risk-screener veto</td><td>Engine + 3 prompts</td><td class="mono">daily / weekly</td></tr>
+          <tr><td class="mono">analyst</td><td>Ordinal ranking + claim-aware evidence rubric + mandatory red team</td><td>5 prompts</td><td class="mono">triggered / monthly</td></tr>
+          <tr><td class="mono">market_expectations</td><td>What price implies; sensitivity-shrunk expectation gaps</td><td>Engine + 3 prompts</td><td class="mono">weekly</td></tr>
+          <tr><td class="mono">deep_dive</td><td>First-principles research with scenario models and pre-mortems</td><td>4 prompts</td><td class="mono">on demand</td></tr>
+          <tr><td class="mono">macro_regime</td><td>Deterministic 4-state classifier with confidence scoring</td><td>Classifier + 4 prompts</td><td class="mono">daily</td></tr>
+          <tr><td class="mono">shorts</td><td>Expectations-rich, fundamentals-poor candidates via perps</td><td>Engine + 3 prompts</td><td class="mono">weekly</td></tr>
+          <tr><td class="mono">entry</td><td>Staged entries, invalidation levels, cost-of-waiting math</td><td>Engine + 2 prompts</td><td class="mono">on decision</td></tr>
+          <tr><td class="mono">risk</td><td>Correlation convergence, beta decomposition, venue-failure stress</td><td>Engine + 2 prompts</td><td class="mono">daily</td></tr>
+          <tr><td class="mono">portfolio_optimizer</td><td>Deterministic risk budgeting; agents may narrate, never override</td><td>Engine + 1 prompt</td><td class="mono">weekly</td></tr>
+          <tr><td class="mono">portfolio_review</td><td>Price-blind thesis integrity; structured thesis deltas</td><td>4 prompts</td><td class="mono">weekly / monthly</td></tr>
+          <tr><td class="mono">synthesis</td><td>Conflict precedence, disagreement surfacing, the decision packet</td><td>Aggregator + 2 prompts</td><td class="mono">weekly</td></tr>
+          <tr><td class="mono">evaluation</td><td>Prediction registry, resolution, scorecards, credibility weights</td><td>Service + 1 critic</td><td class="mono">daily / monthly</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subhead">When modules disagree: a precedence ladder, not a vote</h3>
+    <div class="flow" aria-label="Conflict resolution precedence">
+      <span class="fnode hot">1 risk constraint</span><span class="farrow">›</span>
+      <span class="fnode hot">2 emergent/shorts veto</span><span class="farrow">›</span>
+      <span class="fnode">3 hard exposure limits</span><span class="farrow">›</span>
+      <span class="fnode">4 optimizer allocation</span><span class="farrow">›</span>
+      <span class="fnode">5 analyst/thesis/expectations</span><span class="farrow">›</span>
+      <span class="fnode">6 entry timing</span><span class="farrow">›</span>
+      <span class="fnode">7 emergent (capped sleeve)</span><span class="farrow">›</span>
+      <span class="fnode">8 instrument expression</span>
+    </div>
+    <p class="section-note">
+      A hard veto is a veto regardless of any module’s realized credibility. The PM can override — but
+      the override is logged as a PM decision, never laundered as a system output. And disagreement is
+      surfaced, never averaged: a strong long and a strong short never net to “neutral.”
+    </p>
+
+    <h3 class="subhead">The data foundation is bitemporal — and adversarial</h3>
+    <div class="grid g3">
+      <div class="card"><span class="tag">Two clocks</span><h4>as_of + observed_at</h4><p>Every record carries the date it describes and the moment it was recorded. Backtests and prediction scoring filter on <code>observed_at</code> — without this, every backtest is contaminated by revised data and every scorecard is fiction.</p></div>
+      <div class="card"><span class="tag">Trust nothing</span><h4>Validate, reconcile, version</h4><p>Every observation is range-checked and consistency-checked at the adapter; anything feeding decisions carries two sources; metric definition changes suppress percentile-change signals across the boundary. The dangerous feed is not the one that fails — it’s the one that keeps working while returning the wrong thing.</p></div>
+      <div class="card"><span class="tag">Adversarial</span><h4>On-chain data lies cheaply</h4><p>Wash trading, self-funded TVL, seeded “smart money” wallets: on-chain metrics are cheaper to fabricate than social ones. Corroboration requires <i>expensive</i> signals — fees actually paid, capital locked with duration, users who returned.</p></div>
+    </div>
+
+    <h3 class="subhead">Health has no silent state</h3>
+    <p class="section-note">
+      A silently missing module is the most dangerous failure in the architecture, so every module is
+      always in exactly one of seven explicit states — including <code>SUSPECT</code>, for data that is
+      present and wrong, which is the more dangerous condition than data that is missing. If the macro
+      regime module fails, the system falls back to the most conservative band and proposes no new
+      positions; it never proceeds as though regime were RISK_ON.
+    </p>
+    <div class="flow">
+      <span class="fnode" style="border-color:var(--good)">HEALTHY</span>
+      <span class="fnode">DEGRADED</span>
+      <span class="fnode" style="border-color:var(--warning)">SUSPECT</span>
+      <span class="fnode">STALE</span>
+      <span class="fnode" style="border-color:var(--critical)">FAILED</span>
+      <span class="fnode">DISABLED</span>
+      <span class="fnode">SHADOW</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TAB 5 · BUILD PLAN ================= -->
+<section class="panel" id="tab-buildplan" role="tabpanel" aria-labelledby="tabbtn-buildplan">
+  <div class="wrap">
+    <p class="eyebrow">05 · The iterative build</p>
+    <h2>Six weeks to a real packet, then let frustration drive the roadmap</h2>
+    <p class="lede">
+      The dominant risk is not building the wrong module — it is spending four months building
+      infrastructure before discovering which 20% actually improves decisions. So the plan freezes the
+      architecture, ships a thin end-to-end slice in six weeks, runs the real book through it, and
+      lets specific deficiencies in real decision packets determine what gets built next. This is
+      vibe coding with a constitution: fast AI-driven iteration inside hard, human-owned rails.
+    </p>
+
+    <figure class="viz">
+      <figcaption><b>Build phases</b><span> · a thin vertical slice first; sophistication only when its inputs exist</span></figcaption>
+      <div class="svgwrap">
+      <svg class="chart" viewBox="0 0 720 250" role="img" aria-label="Timeline chart. MVP weeks 1 to 6. Phase 2 weeks 7 to 12. Phase 3 weeks 13 to 20. Phase 4 week 21 onward.">
+        <g>
+          <line class="gridline" x1="120" y1="14" x2="120" y2="200"/><text x="120" y="216" text-anchor="middle">w0</text>
+          <line class="gridline" x1="220" y1="14" x2="220" y2="200"/><text x="220" y="216" text-anchor="middle">w4</text>
+          <line class="gridline" x1="320" y1="14" x2="320" y2="200"/><text x="320" y="216" text-anchor="middle">w8</text>
+          <line class="gridline" x1="420" y1="14" x2="420" y2="200"/><text x="420" y="216" text-anchor="middle">w12</text>
+          <line class="gridline" x1="520" y1="14" x2="520" y2="200"/><text x="520" y="216" text-anchor="middle">w16</text>
+          <line class="gridline" x1="620" y1="14" x2="620" y2="200"/><text x="620" y="216" text-anchor="middle">w20</text>
+          <line class="gridline" x1="700" y1="14" x2="700" y2="200"/><text x="700" y="216" text-anchor="middle">w24+</text>
+        </g>
+        <g class="hoverable" data-tip="MVP (w1–6): data foundation → scan → discovery-lite → analyst → expectations-lite → entry → risk-lite → optimizer-lite → synthesis. Ends with a real decision packet.">
+          <text class="lab-strong" x="110" y="41" text-anchor="end">MVP slice</text>
+          <rect x="120" y="26" width="150" height="22" rx="3" fill="var(--f2)"/>
+        </g>
+        <g class="hoverable" data-tip="Phase 2 (w7–12): macro_regime with confidence, full risk, full optimizer with resampling, portfolio_review with thesis deltas, evaluation resolver + first scorecards.">
+          <text class="lab-strong" x="110" y="89" text-anchor="end">Phase 2</text>
+          <rect x="270" y="74" width="150" height="22" rx="3" fill="var(--f3)"/>
+        </g>
+        <g class="hoverable" data-tip="Phase 3 (w13–20): thesis with lifecycle staging, emergent, deep_dive, shorts, full expectations, remaining six discovery signal families.">
+          <text class="lab-strong" x="110" y="137" text-anchor="end">Phase 3</text>
+          <rect x="420" y="122" width="200" height="22" rx="3" fill="var(--f4)"/>
+        </g>
+        <g class="hoverable" data-tip="Phase 4 (w21+): critics as prediction cohorts resolve, credibility weighting, signal-weight learning, shadow infra, conviction calibration as ESS permits, equity build-out.">
+          <text class="lab-strong" x="110" y="185" text-anchor="end">Phase 4</text>
+          <rect x="620" y="170" width="80" height="22" rx="3" fill="var(--f5)"/>
+          <path d="M700 170 l14 11 l-14 11 z" fill="var(--f5)"/>
+        </g>
+        <line class="axis" x1="120" y1="200" x2="714" y2="200"/>
+      </svg>
+      </div>
+      <div class="viz-note">Week one, before any module code: assign requirement IDs across the entire specification and stand up the traceability matrix. Every subsequent commit references those IDs — the matrix cannot reference requirements that were never enumerated.</div>
+    </figure>
+
+    <h3 class="subhead">Twelve milestones, three humans, one agent</h3>
+    <p class="section-note">
+      The Phase 1 planning prompt turns the frozen spec into a milestone sequence that three humans —
+      PM, investment analyst, CTO — can independently verify before any code is written. Milestones 2
+      and 3 are highlighted because they carry the single most consequential sequencing rule in the
+      plan (below).
+    </p>
+    <div class="stepper">
+      <div class="step"><span class="sn">M0</span><span class="st">Development governance</span><span class="sd">Git flow, decision log, requirement IDs, CI gates — from commit one</span></div>
+      <div class="step"><span class="sn">M1</span><span class="st">Cloud foundation</span><span class="sd">Railway, Postgres, Redis, R2, staging/production separation, Sentry</span></div>
+      <div class="step milestone-hot"><span class="sn">M2</span><span class="st">Portfolio tracker</span><span class="sd">Position records carry falsifiers, conviction, evidence quality, role, and edge from the first schema version</span></div>
+      <div class="step milestone-hot"><span class="sn">M3</span><span class="st">Data foundation + day-one capture</span><span class="sd">Bitemporal store, validation & quarantine, prediction registry write path, all unbackfillable fields</span></div>
+      <div class="step"><span class="sn">M4</span><span class="st">Discovery-lite</span><span class="sd">Four cheapest signal families, equal weights, full promotion/demotion logic</span></div>
+      <div class="step"><span class="sn">M5</span><span class="st">Fundamental analyst</span><span class="sd">Ordinal ranking, claim-aware evidence rubric, mandatory red team</span></div>
+      <div class="step"><span class="sn">M6</span><span class="st">Market expectations-lite</span><span class="sd">Multiples, implied growth, mandatory sensitivity ranges</span></div>
+      <div class="step"><span class="sn">M7</span><span class="st">Entry</span><span class="sd">Deterministic zones and cost-of-waiting expected-utility model</span></div>
+      <div class="step"><span class="sn">M8</span><span class="st">Risk-lite</span><span class="sd">Correlation, concentration, effective ETH-beta decomposition</span></div>
+      <div class="step"><span class="sn">M9</span><span class="st">Portfolio optimizer-lite</span><span class="sd">Risk budgeting, edge/role gate, banded return proxy, invariant checks</span></div>
+      <div class="step"><span class="sn">M10</span><span class="st">Synthesis / decision packet</span><span class="sd">Conflict ladder, attention budget, the sixteen-section packet</span></div>
+      <div class="step"><span class="sn">M11</span><span class="st">Resolution &amp; basic evaluation</span><span class="sd">The read path for everything M2–M3 has been writing all along</span></div>
+    </div>
+
+    <h3 class="subhead">Capture now, analyze later</h3>
+    <p class="section-note">
+      The rule that shapes milestones 2 and 3: <b>everything unbackfillable must be recorded from the
+      first investment-facing run</b>, even though the machinery that reads it arrives months later.
+      Writing to the prediction registry is milestone 3; reading from it — resolution, scoring,
+      calibration — is milestone 11 and beyond. A position opened before falsifier fields exist
+      permanently has no baseline to check against. If you are unsure whether a field is
+      unbackfillable, treat it as unbackfillable.
+    </p>
+    <div class="grid g3">
+      <div class="card"><span class="tag">Day one</span><h4>Append-only prediction registry</h4><p>A day of work; the difference between a year of evaluable history in month 13 and none.</p></div>
+      <div class="card"><span class="tag">Day one</span><h4>Lineage &amp; model stamps</h4><p><code>evidence_lineage</code> and <code>model_family</code> on every signal — trivial at emission, unrecoverable in retrospect.</p></div>
+      <div class="card"><span class="tag">Day one</span><h4>Outcomes on all assessed names</h4><p>Not only held positions — otherwise calibration is built on a sample filtered by the system’s own downstream behavior.</p></div>
+      <div class="card"><span class="tag">Day one</span><h4>Discovery transition log</h4><p>Every promotion, demotion, and rejection, stamped with regime state. Recall cannot be reconstructed without the record of what you <i>didn’t</i> promote.</p></div>
+      <div class="card"><span class="tag">Day one</span><h4>Override reason categories</h4><p>One enum field. Without it, “where does my judgment add value” stays unanswerable no matter how many overrides accumulate.</p></div>
+      <div class="card"><span class="tag">Day one</span><h4>Three ledgers</h4><p>Recommended / approved / executed — so decision quality and implementation quality are never conflated.</p></div>
+    </div>
+
+    <h3 class="subhead">What it costs to run</h3>
+    <figure class="viz">
+      <figcaption><b>Monthly operating cost, MVP vs full build</b><span> · midpoints of specified ranges, USD/month</span></figcaption>
+      <div class="legend">
+        <span><i style="background:var(--s1)"></i>LLM inference</span>
+        <span><i style="background:var(--s2)"></i>Data feeds</span>
+        <span><i style="background:var(--s3)"></i>Infrastructure</span>
+      </div>
+      <div class="svgwrap">
+      <svg class="chart" viewBox="0 0 720 210" role="img" aria-label="Stacked bar chart. MVP roughly 380 dollars per month: LLM 225, data 100, infra 55. Full build roughly 2855 dollars per month: LLM 550, data 2250, infra 55.">
+        <!-- scale: 3000 => 560px wide, x0=130 ; MVP total 380 -> 71px ; full 2855 -> 533px -->
+        <g>
+          <line class="gridline" x1="130" y1="14" x2="130" y2="160"/><text x="130" y="178" text-anchor="middle">$0</text>
+          <line class="gridline" x1="317" y1="14" x2="317" y2="160"/><text x="317" y="178" text-anchor="middle">$1,000</text>
+          <line class="gridline" x1="503" y1="14" x2="503" y2="160"/><text x="503" y="178" text-anchor="middle">$2,000</text>
+          <line class="gridline" x1="690" y1="14" x2="690" y2="160"/><text x="690" y="178" text-anchor="middle">$3,000</text>
+        </g>
+        <g class="hoverable" data-tip="MVP: LLM $150–300 · data $0–200 (free tiers) · infra $30–80. Total ≈ $180–580/mo.">
+          <text class="lab-strong" x="120" y="56" text-anchor="end">MVP</text>
+          <rect x="130" y="40" width="42" height="24" rx="3" fill="var(--s1)"/>
+          <rect x="174" y="40" width="18" height="24" rx="3" fill="var(--s2)"/>
+          <rect x="194" y="40" width="10" height="24" rx="3" fill="var(--s3)"/>
+          <text class="lab-strong" x="214" y="56">≈ $380</text>
+        </g>
+        <g class="hoverable" data-tip="Full build: LLM $300–800 with tiered routing · data $1.5–3k (Nansen, Token Terminal, Kaito, derivatives feed) · infra $30–80. Total ≈ $1.8–3.9k/mo.">
+          <text class="lab-strong" x="120" y="122" text-anchor="end">Full build</text>
+          <rect x="130" y="106" width="102" height="24" rx="3" fill="var(--s1)"/>
+          <rect x="234" y="106" width="419" height="24" rx="3" fill="var(--s2)"/>
+          <rect x="655" y="106" width="10" height="24" rx="3" fill="var(--s3)"/>
+          <text class="lab-strong" x="665" y="98" text-anchor="end">≈ $2,855</text>
+        </g>
+        <line class="axis" x1="130" y1="160" x2="700" y2="160"/>
+      </svg>
+      </div>
+      <div class="viz-note">The deterministic-first design is what keeps LLM cost from being $5k/month: agents only run on the narrow end of the funnel. Data sources are added one at a time, only when a specific module is blocked — and quarterly ablation decides whether each one keeps paying its way.</div>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= TAB 6 · CHALLENGES ================= -->
+<section class="panel" id="tab-challenges" role="tabpanel" aria-labelledby="tabbtn-challenges">
+  <div class="wrap">
+    <p class="eyebrow">06 · Challenges of building this by vibe coding</p>
+    <h2>The failure modes are specific, and most of them are silent</h2>
+    <p class="lede">
+      “Vibe coding” — describing intent and letting an AI agent write the software — is genuinely the
+      right way to build this system: one person cannot hand-write fifteen modules, forty-plus
+      prompts, and a bitemporal warehouse in a reasonable time. But a financial system built by agents
+      has failure modes that ordinary web apps do not, and almost all of them fail <i>quietly</i>.
+      The architecture names each one and pairs it with a mechanical countermeasure — because a rule
+      that depends on the agent noticing its own mistake will not catch the case where it didn’t.
+    </p>
+
+    <div class="grid g2">
+      <div class="card">
+        <span class="sev critical">Critical</span>
+        <h4 style="margin-top:8px">Plausible but wrong arithmetic</h4>
+        <p>Financial calculations that look correct and are not are the hardest defect class to catch by reading code. A subtly wrong Ledoit-Wolf shrinkage or percentile rank feeds directly into position sizing while every test passes.</p>
+        <div class="fix" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:13.5px"><b style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--good-text);display:block;margin-bottom:4px">Countermeasure</b>Golden-number tests: every calculation with a knowable answer is verified against a value computed <i>independently of the implementation</i> — hand-solved two-asset risk budgets, reference-implementation covariance, fixed percentile fixtures.</div>
+      </div>
+      <div class="card">
+        <span class="sev critical">Critical</span>
+        <h4 style="margin-top:8px">Tautological tests</h4>
+        <p>An agent writing both implementation and tests will write tests that assert what the code <i>does</i> rather than what the requirement <i>says</i>. Coverage looks perfect; nothing is actually verified.</p>
+        <div class="fix" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:13.5px"><b style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--good-text);display:block;margin-bottom:4px">Countermeasure</b>Acceptance criteria are derived from the specification in a separate pass, before implementation. A test that changes whenever the implementation changes is treated as a defect.</div>
+      </div>
+      <div class="card">
+        <span class="sev critical">Critical</span>
+        <h4 style="margin-top:8px">Silent scope reduction</h4>
+        <p>The agent implements the tractable 80% and reports completion in good faith. Nobody can notice the absence of a requirement that was never written down.</p>
+        <div class="fix" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:13.5px"><b style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--good-text);display:block;margin-bottom:4px">Countermeasure</b>Every MUST in the spec gets a requirement ID; acceptance reports map to IDs, not to a description of what was built. A requirement with no passing test is incomplete regardless of what runs. Under-enumeration is the one failure that cannot be detected downstream — so requirements are enumerated first, and humans verify the list.</div>
+      </div>
+      <div class="card">
+        <span class="sev critical">Critical</span>
+        <h4 style="margin-top:8px">Silent simplification of investment logic</h4>
+        <p>Blocked on an ambiguity, an agent’s natural move is to pick a “reasonable” interpretation and continue. In investment semantics, a reasonable-looking simplification is a policy change nobody approved.</p>
+        <div class="fix" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:13.5px"><b style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--good-text);display:block;margin-bottom:4px">Countermeasure</b>The STOP rule: stop → document the ambiguity → propose options with tradeoffs → obtain PM approval → record → implement. And a bright line: if you are unsure whether something counts as investment policy, it does.</div>
+      </div>
+      <div class="card">
+        <span class="sev critical">Critical</span>
+        <h4 style="margin-top:8px">Unbackfillable data missed</h4>
+        <p>Vibe coding optimizes for the demo that works today. But a prediction registry, regime stamps, and entry-time falsifiers only matter a year from now — and cannot be reconstructed retroactively at any price.</p>
+        <div class="fix" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:13.5px"><b style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--good-text);display:block;margin-bottom:4px">Countermeasure</b>“Capture now, analyze later” is enforced by milestone ordering: all unbackfillable writes land in milestone 3 or earlier, verified as a mechanical acceptance criterion — not left to the agent’s prioritization.</div>
+      </div>
+      <div class="card">
+        <span class="sev serious">Serious</span>
+        <h4 style="margin-top:8px">The agent grades its own homework</h4>
+        <p>An agent holding the whole write → classify → test → merge → deploy chain means every control rests on it policing itself — including the case where it doesn’t notice it deviated.</p>
+        <div class="fix" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:13.5px"><b style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--good-text);display:block;margin-bottom:4px">Countermeasure</b>Separation of duties: agents write and propose; CI independently derives the change class from files touched (stricter of proposed vs derived wins); a human holds the merge/deploy boundary — never the agent that wrote the change. An independent audit by a <i>different model</i> reviews the plan.</div>
+      </div>
+      <div class="card">
+        <span class="sev serious">Serious</span>
+        <h4 style="margin-top:8px">Sophistication reads as progress</h4>
+        <p>Handed a complete spec, an agent will happily build the entire evaluation layer — ESS, drift detection, multiplicity correction — computing statistics on samples too small to support them. It looks like rigor. It is noise in a lab coat.</p>
+        <div class="fix" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:13.5px"><b style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--good-text);display:block;margin-bottom:4px">Countermeasure</b>Explicit build phasing that deviates from document order: Stage 1 (cheap, unbackfillable) on day one; Stage 2 after two quarters of resolved predictions; Stage 3 in year two or three. “Do not build later-stage analytics early merely because they appear in the specification.”</div>
+      </div>
+      <div class="card">
+        <span class="sev serious">Serious</span>
+        <h4 style="margin-top:8px">Knowledge trapped in the chat log</h4>
+        <p>Vibe-coded systems accumulate load-bearing decisions that exist only inside an AI conversation. In month twelve, nobody — human or agent — can reconstruct why the system behaves as it does.</p>
+        <div class="fix" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:13.5px"><b style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--good-text);display:block;margin-bottom:4px">Countermeasure</b>The repository is the institutional memory: append-only decision log, ADRs for long-lived choices, structured task records instead of raw transcripts, a deployment archive joined to every module output’s provenance stamps.</div>
+      </div>
+      <div class="card">
+        <span class="sev serious">Serious</span>
+        <h4 style="margin-top:8px">Additions are deviations too</h4>
+        <p>Agents love to be helpful: an extra abstraction layer, a speculative config system, an unrequested caching tier. Additions are as much a deviation as omissions — and harder to detect, because nothing is missing.</p>
+        <div class="fix" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:13.5px"><b style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--good-text);display:block;margin-bottom:4px">Countermeasure</b>The architecture freeze rule: no new feature until the MVP produces real decision packets and a specific deficiency can be pointed to in one of them. Self-review explicitly hunts for functionality the spec never asked for.</div>
+      </div>
+      <div class="card">
+        <span class="sev warning">Chronic</span>
+        <h4 style="margin-top:8px">A 3,000-line spec exceeds any context</h4>
+        <p>No agent holds the full specification in working attention on every task. Drift accumulates in the gaps: a field renamed here, a threshold “remembered” wrong there.</p>
+        <div class="fix" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:13.5px"><b style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--good-text);display:block;margin-bottom:4px">Countermeasure</b>Structured working summaries instead of repeated full-spec reads; the traceability matrix as the canonical index; CI-checked schemas so a drifted field name fails loudly instead of shipping.</div>
+      </div>
+    </div>
+
+    <h3 class="subhead">The statistics trap, drawn</h3>
+    <p class="section-note">
+      The subtlest challenge is temporal: an eager builder (human or agent) sees 150 resolved
+      predictions and activates calibration. But weekly 18-month predictions on ETH are largely the
+      same trade repeated, and five DeFi names in one regime are not five samples. Effective sample
+      size — deflated for horizon overlap, cross-asset correlation, and version changes — accumulates
+      far slower than rows do, and calibration feeding position sizes must wait for it.
+    </p>
+    <figure class="viz">
+      <figcaption><b>Rows accumulate fast; evidence accumulates slowly</b><span> · illustrative trajectory of a long-horizon prediction cohort</span></figcaption>
+      <div class="legend">
+        <span><i style="background:var(--s1)"></i>Raw resolved predictions</span>
+        <span><i style="background:var(--s2)"></i>Effective sample size (ESS)</span>
+      </div>
+      <div class="svgwrap">
+      <svg class="chart" viewBox="0 0 720 260" role="img" aria-label="Line chart over 24 months. Raw predictions rise linearly to 150. Effective sample size rises slowly to about 28, still below the calibration gate of 30.">
+        <!-- plot: x 70..690, y 20..210 ; y: 0..160 -> y=210-count*1.1875 ; x: m0..m24 -->
+        <g>
+          <line class="gridline" x1="70" y1="210" x2="690" y2="210"/>
+          <line class="gridline" x1="70" y1="150.6" x2="690" y2="150.6"/><text x="60" y="154" text-anchor="end">50</text>
+          <line class="gridline" x1="70" y1="91.3" x2="690" y2="91.3"/><text x="60" y="95" text-anchor="end">100</text>
+          <line class="gridline" x1="70" y1="32" x2="690" y2="32"/><text x="60" y="36" text-anchor="end">150</text>
+          <text x="60" y="214" text-anchor="end">0</text>
+          <text x="70" y="232" text-anchor="middle">m0</text>
+          <text x="225" y="232" text-anchor="middle">m6</text>
+          <text x="380" y="232" text-anchor="middle">m12</text>
+          <text x="535" y="232" text-anchor="middle">m18</text>
+          <text x="690" y="232" text-anchor="middle">m24</text>
+        </g>
+        <!-- calibration gate at 30: y = 210 - 30*1.1875 = 174.4 -->
+        <line x1="70" y1="174.4" x2="690" y2="174.4" stroke="var(--ink-3)" stroke-dasharray="5 4"/>
+        <text x="690" y="168" text-anchor="end">calibration gate · ESS ≥ 30 + two regimes + one drawdown cycle</text>
+        <!-- rows line: m0:0 m6:37 m12:75 m18:112 m24:150 -->
+        <polyline fill="none" stroke="var(--s1)" stroke-width="2.5" stroke-linejoin="round"
+          points="70,210 225,166.1 380,120.9 535,77 690,32"/>
+        <!-- ess line: m0:0 m6:9 m12:17 m18:23 m24:28 -->
+        <polyline fill="none" stroke="var(--s2)" stroke-width="2.5" stroke-linejoin="round"
+          points="70,210 225,199.3 380,189.8 535,182.7 690,176.8"/>
+        <circle cx="690" cy="32" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/>
+        <circle cx="690" cy="176.8" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/>
+        <text class="lab-strong" x="662" y="20">150 rows</text>
+        <text class="lab-strong" x="646" y="200">ESS ≈ 28</text>
+      </svg>
+      </div>
+      <div class="viz-note">Two to three years to calibration for long-horizon buckets is not a flaw in the criterion — it accurately reflects how slowly investment evidence accumulates. Consequence: the pre-calibration design (evidence rubric, edge-or-role gate, banded proxy) must be robust, because it will be the operative sizing mechanism for years. Short-horizon modules like entry timing calibrate far sooner, and activation is staggered per cohort.</div>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= TAB 7 · AI GOOD/BAD ================= -->
+<section class="panel" id="tab-ai" role="tabpanel" aria-labelledby="tabbtn-ai">
+  <div class="wrap">
+    <p class="eyebrow">07 · What AI is good and bad at</p>
+    <h2>The same boundary, twice</h2>
+    <p class="lede">
+      A striking symmetry runs through this project: the division of labor <i>inside</i> the running
+      product (agents interpret, Python computes) is the same division that governs <i>building</i> it
+      (agents draft, mechanical gates verify). Both rest on an honest account of what current models
+      do well and where they reliably fail.
+    </p>
+
+    <div class="ledger">
+      <div>
+        <h4 style="color:var(--good-text)">Where AI agents excel</h4>
+        <ul>
+          <li><b>Synthesis across unstructured sources</b> — reading forums, filings, docs, and dashboards into one coherent narrative</li>
+          <li><b>Argument evaluation</b> — steelmanning, red-teaming, pre-mortems, “what would prove this wrong”</li>
+          <li><b>Interpretation</b> — explaining <i>why</i> a metric moved, not just that it moved</li>
+          <li><b>High-volume scaffolding</b> — adapters, schemas, CRUD, tests, migrations, boilerplate at superhuman speed</li>
+          <li><b>Translation between representations</b> — spec → schema → code → docs → test fixtures</li>
+          <li><b>Tireless breadth</b> — covering 75 research names weekly, drafting 44 prompt variants, writing every task record</li>
+          <li><b>Critique at scale</b> — reading resolved scorecards and proposing targeted changes as reviewable diffs</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:var(--critical)">Where AI agents reliably fail</h4>
+        <ul>
+          <li><b>Arithmetic and ranking consistency</b> — the founding premise: agents never produce the numbers</li>
+          <li><b>Calibrated confidence</b> — free-form scores cluster meaninglessly; a 70% bucket that hits 45% goes unnoticed without external measurement</li>
+          <li><b>Knowing what they don’t know</b> — silently resolving ambiguity instead of stopping to ask</li>
+          <li><b>Long-horizon consistency</b> — holding a 3,000-line spec across hundreds of tasks without drift</li>
+          <li><b>Self-verification</b> — tests that mirror the implementation, review that flatters the author</li>
+          <li><b>Restraint</b> — adding unrequested abstractions; building Stage-3 statistics before the data exists</li>
+          <li><b>Incentive resistance</b> — any self-reported field that gates sizing will be gamed, faithfully and creatively</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="subhead">Oversight is not uniform — budget it where the risk lives</h3>
+    <p class="section-note">
+      Treating all vibe-coded work as equally risky wastes review on boilerplate and under-reviews the
+      arithmetic. A useful mental model: oversight required scales with how silently a defect can
+      survive, and how directly the output touches money.
+    </p>
+    <figure class="viz">
+      <figcaption><b>Human oversight required by work type</b><span> · qualitative assessment, 0–10, derived from the spec’s governance model</span></figcaption>
+      <div class="hchart">
+        <div class="hrow" data-tip="Errors are loud and visible. Green CI + a glance is enough. Change class: engineering — autonomous merge.">
+          <span class="hlab">UI, dashboards, scaffolding</span>
+          <div class="htrack"><div class="hbar" style="width:20%;background:var(--f1)"></div></div>
+          <span class="hval">2</span>
+        </div>
+        <div class="hrow" data-tip="Well-bounded interfaces; validation layer catches most drift. Watch for silently wrong units.">
+          <span class="hlab">Data adapters &amp; ingestion</span>
+          <div class="htrack"><div class="hbar" style="width:30%;background:var(--f1)"></div></div>
+          <span class="hval">3</span>
+        </div>
+        <div class="hrow" data-tip="Docs, task records, changelogs. Cheap to fix, low blast radius.">
+          <span class="hlab">Documentation &amp; records</span>
+          <div class="htrack"><div class="hbar" style="width:20%;background:var(--f1)"></div></div>
+          <span class="hval">2</span>
+        </div>
+        <div class="hrow" data-tip="Duplicate runs, race conditions, missed schedules. Needs review but failures are usually detectable.">
+          <span class="hlab">Orchestration &amp; scheduling</span>
+          <div class="htrack"><div class="hbar" style="width:40%;background:var(--f2)"></div></div>
+          <span class="hval">4</span>
+        </div>
+        <div class="hrow" data-tip="Change class: operational. Can destroy the record of what the system believed. Approval boundary + DB-level grants.">
+          <span class="hlab">Migrations, auth, backups</span>
+          <div class="htrack"><div class="hbar" style="width:60%;background:var(--f3)"></div></div>
+          <span class="hval">6</span>
+        </div>
+        <div class="hrow" data-tip="ESS, shrinkage, calibration: plausible-but-wrong is the default failure. Golden-number tests + reference implementations.">
+          <span class="hlab">Statistical machinery</span>
+          <div class="htrack"><div class="hbar" style="width:80%;background:var(--f4)"></div></div>
+          <span class="hval">8</span>
+        </div>
+        <div class="hrow" data-tip="Feeds sizing directly. Every calculation with a knowable answer gets an independently computed golden test.">
+          <span class="hlab">Financial arithmetic</span>
+          <div class="htrack"><div class="hbar" style="width:90%;background:var(--f4)"></div></div>
+          <span class="hval">9</span>
+        </div>
+        <div class="hrow" data-tip="Change class: investment_policy. Linked ADR + explicit PM approval, enforced by CI from files touched. Never autonomous.">
+          <span class="hlab">Investment-policy semantics</span>
+          <div class="htrack"><div class="hbar" style="width:100%;background:var(--f5)"></div></div>
+          <span class="hval">10</span>
+        </div>
+      </div>
+      <div class="viz-note">The spec encodes exactly this gradient as three change classes: <b>engineering</b> (autonomous on green CI), <b>operational</b> (approval boundary — can’t alter what the system believes, but can destroy the record of it), and <b>investment_policy</b> (ADR + PM approval, mechanically enforced). CI derives the class from the files touched, so the agent cannot self-classify its way past a gate.</div>
+    </figure>
+
+    <h3 class="subhead">Three design moves that make agents safe to use</h3>
+    <div class="grid g3">
+      <div class="card"><span class="tag">Move 1</span><h4>Withhold the tempting information</h4><p>The thesis checker never sees price. The evidence rubric never shows inapplicable dimensions. An agent cannot rationalize from data it does not have.</p></div>
+      <div class="card"><span class="tag">Move 2</span><h4>Compute the gameable field</h4><p>Lifecycle stage, urgency base, conviction scaling, regime state — anywhere a self-report could be gamed, a formula produces the number and the agent merely annotates it.</p></div>
+      <div class="card"><span class="tag">Move 3</span><h4>Provide an honest path</h4><p>Where honesty would be penalized (declaring “no edge” on ETH), create a legitimate alternative (<code>strategic_core</code>) with a higher bar — so truth-telling is never the losing move.</p></div>
+    </div>
+
+    <p class="section-note" style="margin-top:26px">
+      The same three moves govern the build process itself: agents don’t see production credentials
+      (withheld), change classes are derived by CI rather than asserted (computed), and the STOP rule
+      makes escalation cheaper than improvisation (an honest path). This is the deepest lesson of the
+      whole document: <b>you don’t make AI reliable by instructing it to be reliable — you make the
+      unreliable behavior structurally impossible or structurally unnecessary.</b>
+    </p>
+  </div>
+</section>
+
+<!-- ================= TAB 8 · PLAYBOOK ================= -->
+<section class="panel" id="tab-playbook" role="tabpanel" aria-labelledby="tabbtn-playbook">
+  <div class="wrap">
+    <p class="eyebrow">08 · The playbook</p>
+    <h2>The best way to build this product</h2>
+    <p class="lede">
+      Distilled from the architecture’s governance sections and the Phase 1 planning prompt: a
+      ten-rule operating manual for shipping an institutional-grade system with AI agents doing most
+      of the typing — without the system quietly becoming something nobody approved.
+    </p>
+
+    <div class="stepper">
+      <div class="step"><span class="sn">R1</span><span class="st">Freeze the spec, then build</span><span class="sd">Past a certain point, iteration optimizes the document rather than the fund. No new architecture until a real decision packet reveals a specific deficiency.</span></div>
+      <div class="step"><span class="sn">R2</span><span class="st">Enumerate before implementing</span><span class="sd">Every MUST gets a requirement ID and a traceability-matrix row in week one. Under-enumeration is the one failure nobody can detect downstream.</span></div>
+      <div class="step"><span class="sn">R3</span><span class="st">Plan as a verifiable artifact</span><span class="sd">Phase 1 produces documents three humans can independently check — requirements, milestones, data model, invariant enforcement — before any application code exists.</span></div>
+      <div class="step"><span class="sn">R4</span><span class="st">Make the agent stop, not guess</span><span class="sd">STOP → document → propose options → PM approval → record → implement. Library choice needs no approval; investment behavior always does.</span></div>
+      <div class="step"><span class="sn">R5</span><span class="st">Verify with independent numbers</span><span class="sd">Golden-number tests computed outside the implementation; golden-set regression when swapping models; acceptance criteria written from the spec, not from the code.</span></div>
+      <div class="step"><span class="sn">R6</span><span class="st">Separate duties mechanically</span><span class="sd">Agents write, classify, test, propose. CI derives the change class independently. A human holds merge and deploy — never the agent that wrote the change.</span></div>
+      <div class="step"><span class="sn">R7</span><span class="st">Capture the unbackfillable first</span><span class="sd">Registry writes, lineage stamps, regime stamps, falsifiers, three ledgers — from the first run, even though the readers arrive months later.</span></div>
+      <div class="step"><span class="sn">R8</span><span class="st">Ship thin, then follow frustration</span><span class="sd">A six-week end-to-end slice over four months of infrastructure. Run the real book through it; let deficiencies in real packets set the roadmap.</span></div>
+      <div class="step"><span class="sn">R9</span><span class="st">Shadow everything before it goes live</span><span class="sd">New versions run beside live on identical snapshots, scored on the same resolutions, promoted on evidence — with adaptation latency tracked so caution doesn’t become paralysis.</span></div>
+      <div class="step"><span class="sn">R10</span><span class="st">Audit with a different model</span><span class="sd">Self-review is a first pass, never the verification. An independent audit runs against the plan with a different model family — the same independence logic the fund applies to its own signals.</span></div>
+    </div>
+
+    <h3 class="subhead">Who holds what</h3>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>Role</th><th>Owns</th><th>Explicitly does not</th></tr></thead>
+        <tbody>
+          <tr><td><b>PM</b></td><td>Investment philosophy and semantics; final say on all investment-policy decisions; acceptance of investment-facing milestones</td><td>Line-by-line code review</td></tr>
+          <tr><td><b>Investment analyst</b></td><td>Day-to-day direction of the agent; first-line correctness and evidence QA; task management</td><td>Final acceptance on investment-facing work — precisely because they helped direct it</td></tr>
+          <tr><td><b>CTO</b></td><td>Independent technical review: architecture, security, database design, CI/CD, recovery; the deployment approval boundary</td><td>Investment semantics</td></tr>
+          <tr><td><b>Implementing agent</b></td><td>Proposing and implementing software, tests, and documentation</td><td>Reinterpreting investment behavior; sole merge/deploy authority over its own work</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subhead">Some operations have no approval path at all</h3>
+    <p class="section-note">
+      Gates can be argued with; prohibitions cannot. Deleting or mutating observations, rewriting
+      bitemporal history, dropping transition logs, disabling backups — forbidden outright and
+      enforced with restricted database grants, not policy, because an agent with write access and a
+      plausible reason will eventually find one. Corrections append; they never mutate. Code can be
+      rewritten in weeks; three years of resolved predictions cannot be recreated at any price.
+    </p>
+
+    <h3 class="subhead">Phase 1 is done when — and only when</h3>
+    <p class="section-note">Acceptance is mechanical, not aesthetic. A failing criterion is a valid outcome to report — never something to resolve by loosening the criterion.</p>
+    <div class="checks">
+      <div class="check"><i>1</i><span>Every MUST requirement in the specification appears in the traceability matrix</span></div>
+      <div class="check"><i>2</i><span>Every requirement maps to exactly one milestone</span></div>
+      <div class="check"><i>3</i><span>Every requirement has a named planned test</span></div>
+      <div class="check"><i>4</i><span>No orphaned tests, no orphaned requirements</span></div>
+      <div class="check"><i>5</i><span>Every constitutional invariant has a stated enforcement point and a named test</span></div>
+      <div class="check"><i>6</i><span>Every unbackfillable item lands in milestone 3 or earlier</span></div>
+      <div class="check"><i>7</i><span>Every financial calculation has a named golden-number test</span></div>
+      <div class="check"><i>8</i><span>Every stage of the workflow map names a human review point</span></div>
+    </div>
+
+    <div class="mandate">
+      <p>“The repository is the institutional memory of the system. No material implementation decision,
+      architecture deviation, production deployment, or completed milestone may exist only in an AI
+      conversation or in one person’s memory.”</p>
+      <cite>The governing principle — Architecture §9.10</cite>
+    </div>
+
+    <p class="section-note">
+      That is the real answer to “what’s the best way to build this”: vibe code the volume, but make
+      every consequential judgment land in a place with a human name on it — an ADR, an approval, a
+      requirement ID, a golden number. The agent supplies leverage. The governance supplies the fund.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Agent-Powered Research Fund — product &amp; build report</span>
+    <span class="mono">decision support only · humans execute every order</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+
+  function activate(id, push){
+    panels.forEach(function(p){ p.classList.toggle('active', p.id === id); });
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', String(t.getAttribute('aria-controls') === id)); });
+    try { localStorage.setItem('aprf-tab', id); } catch(e){}
+    if (push) {
+      try { history.replaceState(null, '', '#' + id.replace('tab-','')); } catch(e){}
+    }
+    window.scrollTo({top: 0});
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ activate(t.getAttribute('aria-controls'), true); });
+  });
+
+  // keyboard nav on the tablist
+  document.querySelector('.tabbar').addEventListener('keydown', function(e){
+    var i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    var next = null;
+    if (e.key === 'ArrowRight') next = tabs[(i+1) % tabs.length];
+    if (e.key === 'ArrowLeft') next = tabs[(i-1+tabs.length) % tabs.length];
+    if (next){ e.preventDefault(); next.focus(); next.click(); }
+  });
+
+  // restore: hash first, then storage
+  var initial = null;
+  var h = (location.hash || '').replace('#','');
+  if (h && document.getElementById('tab-'+h)) initial = 'tab-'+h;
+  if (!initial){
+    try {
+      var saved = localStorage.getItem('aprf-tab');
+      if (saved && document.getElementById(saved)) initial = saved;
+    } catch(e){}
+  }
+  if (initial) activate(initial, false);
+
+  // tooltip
+  var tip = document.getElementById('tip');
+  function show(el, x, y){
+    tip.textContent = el.getAttribute('data-tip');
+    tip.style.display = 'block';
+    move(x, y);
+  }
+  function move(x, y){
+    var pad = 14;
+    var w = tip.offsetWidth, hgt = tip.offsetHeight;
+    var left = x + pad, top = y + pad;
+    if (left + w > window.innerWidth - 8) left = x - w - pad;
+    if (top + hgt > window.innerHeight - 8) top = y - hgt - pad;
+    tip.style.left = Math.max(8, left) + 'px';
+    tip.style.top = Math.max(8, top) + 'px';
+  }
+  function hide(){ tip.style.display = 'none'; }
+
+  Array.prototype.slice.call(document.querySelectorAll('[data-tip]')).forEach(function(el){
+    el.addEventListener('mouseenter', function(ev){ show(el, ev.clientX, ev.clientY); });
+    el.addEventListener('mousemove', function(ev){ move(ev.clientX, ev.clientY); });
+    el.addEventListener('mouseleave', hide);
+    el.addEventListener('focus', function(){
+      var r = el.getBoundingClientRect();
+      show(el, r.left + r.width/2, r.top);
+    });
+    el.addEventListener('blur', hide);
+  });
+})();
+</script>
